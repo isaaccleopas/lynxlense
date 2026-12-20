@@ -20,7 +20,8 @@ export function projectGradient(project: Project): [string, string] {
 export function whatsappUrl(message?: string): string {
   const text =
     message ??
-    contact.whatsappPrefill.replace('{name}', 'there').replace("I'm there", "I'd love");
+    // "Hi Lynx, I'm {name} and I'd love to book…" → "Hi Lynx, I'd love to book…"
+    contact.whatsappPrefill.replace("I'm {name} and I'd love", "I'd love");
   return `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 

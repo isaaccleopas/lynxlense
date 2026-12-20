@@ -37,6 +37,8 @@ function ProjectCard({
         <img
           src={project.thumbnail}
           alt={`${project.title} — video still`}
+          // The wedding still's rings sit low in the portrait frame; bias the crop down.
+          style={project.id === 'wedding-film' ? { objectPosition: '50% 85%' } : undefined}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />

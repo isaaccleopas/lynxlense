@@ -35,6 +35,16 @@ Real work (titles/descriptions verbatim-ish from Notion; Drive files are public 
 - Birthday Shoots (Photo shoots, folder — link out, do not embed): "Stylish still photos that capture the celebrant and the mood of their special day." — https://drive.google.com/drive/folders/15UaZNZY9wiN_o_fXCgbthrbBgsKSt2AM (Drive title: "MOBILE PHOTO SHOOTS")
 Category mapping for the site's filters: Praise Sunday → Church + Weddings and events; Cultural Day → Weddings and events; Lifestyle/Merge Shots/Talking Head → "Lifestyle and vlogs" (extra filter chip added for Notion work); Phone Store/Barber's Day → Adverts and reels; Birthday Shoots → Weddings and events (external Drive folder). Chayah Hope Foundation stays featured first (Corporate and NGO, no video URL yet). Weddings and Documentaries have no Notion work yet — keep "coming soon" placeholder cards so those filters are not empty.
 
+## Update 2026-12-20 (evening): new Notion work added
+- Wedding Film "A Celebration of Love — Job & Ene": https://drive.google.com/file/d/1G-tsTncaAiYPkc_PY7gKIXvzEmyiDv8V/view (verified live). Thumbnail: provided picture (rings) → public/thumbs/wedding-film.jpg.
+- Bridal Shower "A Celebration Before the Big Day": https://drive.google.com/file/d/1IqS_nR-hNoPKdzr97qxc4fPtsuI-8kW-/view (verified live). Thumbnail: provided picture (pink dress) → public/thumbs/bridal-shower.jpg.
+- Chayah Hope Foundation NGO documentary (FEATURED, replaces placeholder): https://drive.google.com/file/d/1Xr4XkNAANeqhUVS0Z7Owa7iRJqakYqHk/view (verified live). Thumbnail: provided frame (Jos South school) → public/thumbs/chayah-hope-foundation.jpg. Site copy is a cleaned version of Notion text — do not copy Notion's garbled attribution sentence.
+- Merge Shots / The Moon: Notion link STILL points to dead file 1rIzX3wbU2q2nB_UUPboKFNIWohKZZ-XS (404, re-verified 2026-12-20 evening). Card has the provided vista thumbnail but stays placeholder until Lynx supplies a working link. Do not re-add the dead embed.
+- Lynx portrait for About: provided picture → public/about-lynx.jpg (site.aboutPhoto).
+- Project thumbnails live in /public/thumbs/*.jpg via `thumbnail` in src/content.ts; grid is portrait 4:5 photo-first.
+- Generic WhatsApp message (no name) must read exactly: "Hi Lynx, I'd love to book a videography session with you" (whatsappUrl in src/utils.ts).
+- Services cards have NO per-card quote button (removed as redundant); per-service priceNote lines + the single gradient CTA band handle conversion.
+
 ## Contact data (Notion supersedes the previous numbers below, 2026-12-20)
 - WhatsApp: 08165300455 (Nigeria) = +234 816 530 0455 (https://wa.me/2348165300455). NOTE: previous +234 806 519 2826 replaced per Notion.
 - Prefilled message: "Hi Lynx, I'm [name] and I'd love to book a videography session with you"

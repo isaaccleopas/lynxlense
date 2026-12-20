@@ -78,6 +78,7 @@ export const site = {
   showreelUrl:
     'https://drive.google.com/file/d/10hJaRhg9rUGEodqU5nm1EvoQPzCxbfzi/view?usp=drivesdk' as string | null,
   showreelPoster: '/thumbs/praise-sunday-recap.jpg',
+  aboutPhoto: '/about-lynx.jpg',
   showreelLabel: 'Showreel coming soon',
   ctaBand: {
     title: 'Have a date in mind?',
@@ -105,11 +106,35 @@ export const projects: Project[] = [
     id: 'chayah-hope-foundation',
     title: 'Chayah Hope Foundation',
     description:
-      'Featured client — three major video projects delivered in one month for the Chayah Hope Foundation.',
-    categories: ['corporate-ngo'],
-    kind: 'placeholder',
-    videoUrl: null,
+      "An NGO documentary highlighting the vision, activities, and impact of the Chayah Hope Foundation — and its commitment to making a meaningful difference in people's lives.",
+    categories: ['corporate-ngo', 'documentaries'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1Xr4XkNAANeqhUVS0Z7Owa7iRJqakYqHk/view?usp=drivesdk',
+    thumbnail: '/thumbs/chayah-hope-foundation.jpg',
     featured: true,
+  },
+  {
+    id: 'wedding-film',
+    title: 'A Celebration of Love — Wedding Film',
+    description:
+      "A beautiful celebration of love, commitment, and the beginning of a new chapter. This project captures the special moments, emotions, and highlights of a couple's wedding day through cinematic storytelling.",
+    categories: ['weddings-events'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1G-tsTncaAiYPkc_PY7gKIXvzEmyiDv8V/view?usp=drivesdk',
+    thumbnail: '/thumbs/wedding-film.jpg',
+  },
+  {
+    id: 'bridal-shower',
+    title: 'Bridal Shower',
+    description:
+      'A beautiful capture of love, friendship, laughter, and unforgettable moments as friends and family gathered to celebrate the bride-to-be ahead of her wedding day.',
+    categories: ['weddings-events'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1IqS_nR-hNoPKdzr97qxc4fPtsuI-8kW-/view?usp=drivesdk',
+    thumbnail: '/thumbs/bridal-shower.jpg',
   },
   {
     id: 'praise-sunday-recap',
@@ -167,8 +192,9 @@ export const projects: Project[] = [
     thumbnail: '/thumbs/lifestyle-the-book.jpg',
   },
   {
-    // NOTE: the Drive file for this project currently returns 404 ("does not
-    // exist"). Re-share it and restore kind:'video' + its URL here.
+    // NOTE: the Drive file linked from Notion for this project still returns
+    // 404 ("does not exist") as of 2026-12-20. Ask Lynx for a working link,
+    // then restore kind:'video' + videoUrl below (thumbnail already ready).
     id: 'merge-shots-the-moon',
     title: 'Merge Shots — The Moon',
     description:
@@ -176,6 +202,7 @@ export const projects: Project[] = [
     categories: ['lifestyle-vlogs'],
     kind: 'placeholder',
     videoUrl: null,
+    thumbnail: '/thumbs/merge-shots-the-moon.jpg',
   },
   {
     id: 'talking-head-cage',
@@ -198,23 +225,8 @@ export const projects: Project[] = [
     externalUrl: 'https://drive.google.com/drive/folders/15UaZNZY9wiN_o_fXCgbthrbBgsKSt2AM',
     thumbnail: '/thumbs/birthday-shoots.jpg',
   },
-  {
-    id: 'wedding-film-placeholder',
-    title: 'Wedding Film',
-    description: 'A wedding film highlight is coming soon — watch this space.',
-    categories: ['weddings-events'],
-    kind: 'placeholder',
-    videoUrl: null,
-  },
-  {
-    id: 'documentary-placeholder',
-    title: 'Documentary',
-    description: 'A short documentary project is coming soon — watch this space.',
-    categories: ['documentaries'],
-    kind: 'placeholder',
-    videoUrl: null,
-  },
 ];
+
 
 export const services: Service[] = [
   {

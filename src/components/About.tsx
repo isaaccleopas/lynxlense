@@ -1,30 +1,32 @@
 import { contact, site } from '../content';
 import Reveal from './Reveal';
 
-/** About: photo placeholder, bio, and key facts. */
+/** About: portrait photo, bio, and key facts. */
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-14 sm:px-6">
       <div className="grid items-start gap-10 md:grid-cols-[2fr_3fr]">
         <Reveal>
-          {/* Photo placeholder — replace with a real photo in /public and an <img> here. */}
-          <div
-            className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl text-white shadow-xl shadow-accent/25"
-            style={{ background: 'linear-gradient(160deg, #1747e8, #38bdf8 55%, #6366f1)' }}
-          >
-            <span aria-hidden="true" className="absolute -right-12 -top-12 h-48 w-48 rounded-full border-[16px] border-white/15" />
-            <span aria-hidden="true" className="absolute -bottom-14 -left-10 h-48 w-48 rounded-full border-[16px] border-white/10" />
+          {/* Lynx portrait (public/about-lynx.jpg, set via site.aboutPhoto). */}
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl shadow-xl shadow-accent/25">
+            <img
+              src={site.aboutPhoto}
+              alt="Lynx, videographer in Jos, Plateau State"
+              className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
+              loading="lazy"
+            />
+            <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 to-transparent" />
             <span aria-hidden="true" className="absolute left-3 top-3 h-6 w-6 border-l-4 border-t-4 border-white/85" />
             <span aria-hidden="true" className="absolute right-3 top-3 h-6 w-6 border-r-4 border-t-4 border-white/85" />
             <span aria-hidden="true" className="absolute bottom-3 left-3 h-6 w-6 border-b-4 border-l-4 border-white/85" />
             <span aria-hidden="true" className="absolute bottom-3 right-3 h-6 w-6 border-b-4 border-r-4 border-white/85" />
-            <div className="relative px-6 text-center">
-              <span className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-widest">
-                <span className="rec-dot inline-block h-3 w-3 rounded-full bg-red-500" aria-hidden="true" />
-                REC
-              </span>
-              <p className="mt-3 font-display text-3xl font-extrabold">{site.name}</p>
-              <p className="mt-1 text-sm text-white/85">Photo coming soon</p>
+            <span className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
+              <span className="rec-dot inline-block h-2.5 w-2.5 rounded-full bg-red-500" aria-hidden="true" />
+              REC
+            </span>
+            <div className="absolute inset-x-0 bottom-0 p-5">
+              <p className="font-display text-2xl font-extrabold text-white">{site.name}</p>
+              <p className="text-sm text-white/80">{site.role}</p>
             </div>
           </div>
         </Reveal>

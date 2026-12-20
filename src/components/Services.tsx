@@ -42,12 +42,6 @@ export default function Services() {
                   {service.description}
                 </p>
                 <p className="mt-4 text-sm font-semibold text-accent-text">{service.priceNote}</p>
-                <a
-                  href="#contact"
-                  className="mt-3 flex min-h-11 w-fit items-center rounded-full bg-accent px-5 font-semibold text-accent-ink hover:opacity-90"
-                >
-                  Get a quote
-                </a>
               </article>
             </Reveal>
           ))}
