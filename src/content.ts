@@ -50,6 +50,7 @@ export interface Service {
   id: string;
   title: string;
   description: string;
+  priceNote: string;
 }
 
 export interface Testimonial {
@@ -78,6 +79,10 @@ export const site = {
     'https://drive.google.com/file/d/10hJaRhg9rUGEodqU5nm1EvoQPzCxbfzi/view?usp=drivesdk' as string | null,
   showreelPoster: '/thumbs/praise-sunday-recap.jpg',
   showreelLabel: 'Showreel coming soon',
+  ctaBand: {
+    title: 'Have a date in mind?',
+    text: 'Send a quick message with your event details and Lynx will come back with a custom quote.',
+  },
 };
 
 export const contact = {
@@ -191,6 +196,7 @@ export const projects: Project[] = [
     categories: ['weddings-events'],
     kind: 'photo-folder',
     externalUrl: 'https://drive.google.com/drive/folders/15UaZNZY9wiN_o_fXCgbthrbBgsKSt2AM',
+    thumbnail: '/thumbs/birthday-shoots.jpg',
   },
   {
     id: 'wedding-film-placeholder',
@@ -216,35 +222,41 @@ export const services: Service[] = [
     title: 'Weddings and events',
     description:
       'Full-day and highlight coverage that captures the moments — and the feeling — of your day.',
+    priceNote: 'Custom quote — full-day & highlight coverage',
   },
   {
     id: 'corporate-ngo',
     title: 'Corporate and NGO',
     description:
       'Polished coverage for conferences, campaigns, and foundation projects your audience can trust.',
+    priceNote: 'Custom quote — scoped per project',
   },
   {
     id: 'church',
     title: 'Church highlights',
     description:
       'Recaps and highlights that carry the energy of the service long after Sunday ends.',
+    priceNote: 'Custom quote — service & event coverage',
   },
   {
     id: 'adverts-reels',
     title: 'Adverts and social reels',
     description:
       'Clean, eye-catching promos and reels designed to attract customers and hold attention.',
+    priceNote: 'Custom quote — per product or campaign',
   },
   {
     id: 'documentaries',
     title: 'Documentaries',
     description: 'Story-led short documentaries shaped around real people and real moments.',
+    priceNote: 'Custom quote — scoped per story',
   },
   {
     id: 'lifestyle-talking-head',
     title: 'Lifestyle, vlogs & talking head',
     description:
       'Lifestyle shoots, vlogs, and direct-to-camera talking-head videos with b-roll storytelling.',
+    priceNote: 'Custom quote — per shoot or video',
   },
 ];
 

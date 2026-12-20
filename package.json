@@ -32,5 +32,13 @@
   "main": "postcss.config.js",
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isaaccleopas/lynxlense.git"
+  },
+  "bugs": {
+    "url": "https://github.com/isaaccleopas/lynxlense/issues"
+  },
+  "homepage": "https://github.com/isaaccleopas/lynxlense#readme"
 }
