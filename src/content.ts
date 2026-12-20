@@ -79,11 +79,8 @@ export const site = {
     'https://drive.google.com/file/d/10hJaRhg9rUGEodqU5nm1EvoQPzCxbfzi/view?usp=drivesdk' as string | null,
   showreelPoster: '/thumbs/praise-sunday-recap.jpg',
   aboutPhoto: '/about-lynx.jpg',
+  /** Silhouette photo used as the booking CTA band backdrop. */
   behindLensPhoto: '/behind-lens.jpg',
-  behindLens: {
-    title: 'Behind the lens',
-    text: 'On location in Jos, Plateau State — and wherever the story takes us.',
-  },
   showreelLabel: 'Showreel coming soon',
   ctaBand: {
     title: 'Have a date in mind?',

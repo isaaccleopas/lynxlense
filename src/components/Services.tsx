@@ -50,14 +50,14 @@ export default function Services() {
         <Reveal className="mt-10">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-accent via-sky-500 to-indigo-600 p-7 text-white shadow-xl shadow-accent/30 sm:p-9">
             {/* Lynx silhouette backdrop, right side (desktop); fades under the gradient. */}
-            <div aria-hidden="true" className="absolute inset-0 hidden sm:block">
+            <div aria-hidden="true" className="absolute inset-0">
               <img
                 src={site.behindLensPhoto}
                 alt=""
                 className="h-full w-full object-cover object-[78%_35%]"
                 loading="lazy"
               />
-              <span className="absolute inset-0 bg-gradient-to-r from-accent via-[rgba(23,71,232,0.5)] to-[rgba(23,71,232,0.12)]" />
+              <span className="absolute inset-0 bg-gradient-to-r from-accent via-[rgba(23,71,232,0.62)] to-[rgba(23,71,232,0.18)]" />
               <span className="absolute inset-0 bg-gradient-to-t from-[rgba(23,71,232,0.4)] to-transparent" />
             </div>
             <span aria-hidden="true" className="absolute -bottom-20 left-1/3 h-48 w-48 rounded-full border-[16px] border-white/10" />
