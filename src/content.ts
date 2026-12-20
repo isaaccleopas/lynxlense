@@ -1,0 +1,241 @@
+/**
+ * ALL editable content for the LYNX.LENSE portfolio lives here.
+ * Components never hardcode copy — edit this file to update the site.
+ * Work titles/descriptions/links sourced from the Notion portfolio
+ * (see AGENT.md "Portfolio source"). Add a video by setting `videoUrl`
+ * to a YouTube, Vimeo, or Google Drive file URL on a project.
+ */
+
+export type CategoryId =
+  | 'weddings-events'
+  | 'corporate-ngo'
+  | 'church'
+  | 'adverts-reels'
+  | 'documentaries'
+  | 'lifestyle-vlogs';
+
+export interface Category {
+  id: CategoryId;
+  label: string;
+}
+
+export const categories: Category[] = [
+  { id: 'weddings-events', label: 'Weddings and events' },
+  { id: 'corporate-ngo', label: 'Corporate and NGO' },
+  { id: 'church', label: 'Church' },
+  { id: 'adverts-reels', label: 'Adverts and reels' },
+  { id: 'documentaries', label: 'Documentaries' },
+  // Added for the Notion "Lifestyle/Vlog" + talking-head work.
+  { id: 'lifestyle-vlogs', label: 'Lifestyle and vlogs' },
+];
+
+export type ProjectKind = 'video' | 'photo-folder' | 'placeholder';
+
+export interface Project {
+  id: string;
+  title: string;
+  description: string;
+  categories: CategoryId[];
+  kind: ProjectKind;
+  /** YouTube / Vimeo / Google Drive video URL. null = "coming soon". */
+  videoUrl?: string | null;
+  /** External link for photo-folder projects (opened in a new tab). */
+  externalUrl?: string | null;
+  featured?: boolean;
+}
+
+export interface Service {
+  id: string;
+  title: string;
+  description: string;
+}
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role: string;
+}
+
+export const site = {
+  name: 'LYNX.LENSE',
+  tagline: 'Light, lenses, memories.',
+  role: 'Videographer in Jos, Plateau State',
+  location: 'Jos, Plateau State, Nigeria',
+  specialisation:
+    'Videographer and video editor specializing in events, talking head videos, lifestyle vlogs, and storytelling. I turn raw footage into polished, engaging videos.',
+  bio: "I'm Lynx, a videographer based in Jos, Plateau State, working with clients near and far. I love capturing moments and shaping them into stories people want to watch again and again. Whatever the occasion, I bring clear storytelling and polished motion to every frame.",
+  facts: [
+    '3 years of experience',
+    '3 major projects for Chayah Hope Foundation in one month',
+    'Remote and on-location',
+  ],
+  trustBand:
+    'Trusted by Chayah Hope Foundation. Three major video projects delivered in one month.',
+  /** Set to a YouTube/Vimeo/Drive URL to show the hero showreel. */
+  showreelUrl: null as string | null,
+  showreelLabel: 'Showreel coming soon',
+};
+
+export const contact = {
+  // From the Notion portfolio (supersedes the earlier number in AGENT.md history).
+  whatsappDisplay: '+234 816 530 0455',
+  whatsappNumber: '2348165300455', // digits only, for wa.me
+  whatsappPrefill: "Hi Lynx, I'm {name} and I'd love to book a videography session with you",
+  email: 'lynxtechy@gmail.com',
+  instagramUrl: 'https://www.instagram.com/lynx_lense',
+  instagramLabel: '@lynx_lense',
+  // Notion lists "TikTok: Lynx.ur" — confirm the exact handle URL with the client.
+  tiktokUrl: 'https://www.tiktok.com/@lynx.ur',
+  tiktokLabel: 'Lynx.ur',
+  notionUrl:
+    'https://orchid-cow-de7.notion.site/LYNX-UR-VIDEOGRAPHER-VIDEO-EDITOR-40512abd90d080a58ff9c4b136b81e6a',
+};
+
+export const projects: Project[] = [
+  {
+    id: 'chayah-hope-foundation',
+    title: 'Chayah Hope Foundation',
+    description:
+      'Featured client — three major video projects delivered in one month for the Chayah Hope Foundation.',
+    categories: ['corporate-ngo'],
+    kind: 'placeholder',
+    videoUrl: null,
+    featured: true,
+  },
+  {
+    id: 'praise-sunday-recap',
+    title: 'Praise Sunday Recap',
+    description:
+      'Captured and highlighted key moments from the dance and the church service.',
+    categories: ['church', 'weddings-events'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/10hJaRhg9rUGEodqU5nm1EvoQPzCxbfzi/view?usp=drivesdk',
+  },
+  {
+    id: 'cultural-day',
+    title: 'Cultural Day Event',
+    description:
+      'Highlighting different cultures and their activities — from dances, to food, to their attires — giving the full show in a well detailed video.',
+    categories: ['weddings-events'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1AMPpEPlJGzCBECUKMFyhj9DxIdQ1RvQ6/view?usp=drivesdk',
+  },
+  {
+    id: 'phone-store-promo',
+    title: 'Phone Store Promo',
+    description:
+      "A promotional video showcasing the store's phones and products with clean, eye-catching visuals designed to attract customers.",
+    categories: ['adverts-reels'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1OmNNSF92Gs0f9NfhxJ7cpgeWEnrS4Tx8/view?usp=drivesdk',
+  },
+  {
+    id: 'barbers-day',
+    title: "Barber's Day",
+    description:
+      "Highlight video capturing the energy of Barber's Day at the barbershop, from fresh cuts and sharp finishes to the atmosphere in the shop.",
+    categories: ['adverts-reels'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1jFKpRDH0mjbWQm0BoMWJn9zv1PqaJmhL/view?usp=drivesdk',
+  },
+  {
+    id: 'lifestyle-the-book',
+    title: 'Lifestyle — The Book',
+    description:
+      'A natural, calm scenery shoot with a model reading a book, styled to feel relaxed and effortless.',
+    categories: ['lifestyle-vlogs'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1zeBRgdXDSmp9rTpDLTBfihnEOMqPpdEE/view?usp=drivesdk',
+  },
+  {
+    id: 'merge-shots-the-moon',
+    title: 'Merge Shots — The Moon',
+    description:
+      'Editing of random clips from my gallery of outdoor videos, making a fast-paced emotion with typography.',
+    categories: ['lifestyle-vlogs'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1rIzX3wbU2q2nB_UUPboKFNIWohKZZ-XS/view?usp=drivesdk',
+  },
+  {
+    id: 'talking-head-cage',
+    title: 'Talking Head + B-roll — Cage',
+    description:
+      'An honest look at how hard content creation can be, told through direct-to-camera talking and b-roll of the struggles and wins.',
+    categories: ['lifestyle-vlogs'],
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1zqwoZDw8yk9roWILsWkRj5U6ds7RAMfc/view?usp=drivesdk',
+  },
+  {
+    id: 'birthday-shoots',
+    title: 'Birthday Shoots',
+    description:
+      'Stylish still photos that capture the celebrant and the mood of their special day. Opens the photo folder on Google Drive.',
+    categories: ['weddings-events'],
+    kind: 'photo-folder',
+    externalUrl: 'https://drive.google.com/drive/folders/15UaZNZY9wiN_o_fXCgbthrbBgsKSt2AM',
+  },
+  {
+    id: 'wedding-film-placeholder',
+    title: 'Wedding Film',
+    description: 'A wedding film highlight is coming soon — watch this space.',
+    categories: ['weddings-events'],
+    kind: 'placeholder',
+    videoUrl: null,
+  },
+  {
+    id: 'documentary-placeholder',
+    title: 'Documentary',
+    description: 'A short documentary project is coming soon — watch this space.',
+    categories: ['documentaries'],
+    kind: 'placeholder',
+    videoUrl: null,
+  },
+];
+
+export const services: Service[] = [
+  {
+    id: 'weddings-events',
+    title: 'Weddings and events',
+    description:
+      'Full-day and highlight coverage that captures the moments — and the feeling — of your day.',
+  },
+  {
+    id: 'corporate-ngo',
+    title: 'Corporate and NGO',
+    description:
+      'Polished coverage for conferences, campaigns, and foundation projects your audience can trust.',
+  },
+  {
+    id: 'church',
+    title: 'Church highlights',
+    description:
+      'Recaps and highlights that carry the energy of the service long after Sunday ends.',
+  },
+  {
+    id: 'adverts-reels',
+    title: 'Adverts and social reels',
+    description:
+      'Clean, eye-catching promos and reels designed to attract customers and hold attention.',
+  },
+  {
+    id: 'documentaries',
+    title: 'Documentaries',
+    description: 'Story-led short documentaries shaped around real people and real moments.',
+  },
+  {
+    id: 'lifestyle-talking-head',
+    title: 'Lifestyle, vlogs & talking head',
+    description:
+      'Lifestyle shoots, vlogs, and direct-to-camera talking-head videos with b-roll storytelling.',
+  },
+];
+
+/** Empty on purpose — the Testimonials section stays hidden until entries are added. */
+export const testimonials: Testimonial[] = [];
