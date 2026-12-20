@@ -2,7 +2,8 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { contact, services, site } from '../content';
 import { quoteWhatsAppUrl } from '../utils';
-import { WhatsAppIcon } from './icons';
+import { InstagramIcon, MailIcon, NotionIcon, TikTokIcon, WhatsAppIcon } from './icons';
+import type { ComponentType } from 'react';
 import Reveal from './Reveal';
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -23,8 +24,44 @@ export default function Contact() {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const linkClass =
-    'flex min-h-11 items-center gap-2 font-medium text-accent-text underline underline-offset-4';
+  // Social row: brand logos with links (values live in content.ts `contact`).
+  const socials: { label: string; ariaLabel: string; href: string; external?: boolean; Icon: ComponentType<{ className?: string }>; primary?: boolean }[] = [
+    {
+      label: 'WhatsApp',
+      ariaLabel: `Chat on WhatsApp (${contact.whatsappDisplay})`,
+      href: `https://wa.me/${contact.whatsappNumber}`,
+      external: true,
+      Icon: WhatsAppIcon,
+      primary: true,
+    },
+    {
+      label: 'Email',
+      ariaLabel: `Email ${contact.email}`,
+      href: `mailto:${contact.email}`,
+      Icon: MailIcon,
+    },
+    {
+      label: 'Instagram',
+      ariaLabel: `Instagram ${contact.instagramLabel}`,
+      href: contact.instagramUrl,
+      external: true,
+      Icon: InstagramIcon,
+    },
+    {
+      label: 'TikTok',
+      ariaLabel: `TikTok ${contact.tiktokLabel}`,
+      href: contact.tiktokUrl,
+      external: true,
+      Icon: TikTokIcon,
+    },
+    {
+      label: 'Notion',
+      ariaLabel: 'Full portfolio on Notion',
+      href: contact.notionUrl,
+      external: true,
+      Icon: NotionIcon,
+    },
+  ];
 
   return (
     <>
@@ -40,32 +77,28 @@ export default function Contact() {
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <Reveal>
             <h3 className="font-display text-xl font-semibold">Contact</h3>
-            <ul className="mt-4 space-y-2">
-              <li>
-                <a href={`https://wa.me/${contact.whatsappNumber}`} target="_blank" rel="noreferrer" className={linkClass}>
-                  <WhatsAppIcon className="h-5 w-5" /> WhatsApp: {contact.whatsappDisplay}
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${contact.email}`} className={linkClass}>
-                  Email: {contact.email}
-                </a>
-              </li>
-              <li>
-                <a href={contact.instagramUrl} target="_blank" rel="noreferrer" className={linkClass}>
-                  Instagram: {contact.instagramLabel}
-                </a>
-              </li>
-              <li>
-                <a href={contact.tiktokUrl} target="_blank" rel="noreferrer" className={linkClass}>
-                  TikTok: {contact.tiktokLabel}
-                </a>
-              </li>
-              <li>
-                <a href={contact.notionUrl} target="_blank" rel="noreferrer" className={linkClass}>
-                  Full portfolio on Notion
-                </a>
-              </li>
+            <ul className="mt-5 flex flex-wrap gap-4">
+              {socials.map(({ label, ariaLabel, href, external, Icon, primary }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    aria-label={ariaLabel}
+                    {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                    className="group flex min-h-11 min-w-14 flex-col items-center gap-1.5"
+                  >
+                    <span
+                      className={
+                        primary
+                          ? 'flex h-14 w-14 items-center justify-center rounded-full bg-accent text-accent-ink shadow-lg shadow-accent/30 transition group-hover:opacity-90'
+                          : 'flex h-14 w-14 items-center justify-center rounded-full border border-line bg-surface text-accent-text transition group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink'
+                      }
+                    >
+                      <Icon className="h-6 w-6" />
+                    </span>
+                    <span className="text-xs font-medium text-muted group-hover:text-ink">{label}</span>
+                  </a>
+                </li>
+              ))}
             </ul>
             <p className="mt-4 text-sm text-muted">Based in {site.location} — remote and on-location.</p>
           </Reveal>
