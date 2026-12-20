@@ -61,6 +61,29 @@ export default function About() {
           </p>
         </Reveal>
       </div>
+
+      {/* Behind-the-lens banner (silhouette at work). */}
+      <Reveal className="mt-10">
+        <figure className="relative aspect-[16/9] overflow-hidden rounded-3xl shadow-xl shadow-accent/20 sm:aspect-[21/9]">
+          <img
+            src={site.behindLensPhoto}
+            alt="Silhouette of Lynx behind the camera, holding a gimbal"
+            className="absolute inset-0 h-full w-full object-cover object-[62%_38%]"
+            loading="lazy"
+          />
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/70 to-transparent" />
+          <span aria-hidden="true" className="absolute left-3 top-3 h-6 w-6 border-l-4 border-t-4 border-white/80" />
+          <span aria-hidden="true" className="absolute right-3 top-3 h-6 w-6 border-r-4 border-t-4 border-white/80" />
+          <span aria-hidden="true" className="absolute bottom-3 left-3 h-6 w-6 border-b-4 border-l-4 border-white/80" />
+          <span aria-hidden="true" className="absolute bottom-3 right-3 h-6 w-6 border-b-4 border-r-4 border-white/80" />
+          <figcaption className="absolute bottom-0 left-0 p-5 sm:p-7">
+            <span className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+              {site.behindLens.title}
+            </span>
+            <span className="mt-1 block text-sm text-white/80">{site.behindLens.text}</span>
+          </figcaption>
+    </figure>
+      </Reveal>
     </section>
   );
 }
