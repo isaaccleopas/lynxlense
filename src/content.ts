@@ -194,16 +194,16 @@ export const projects: Project[] = [
     thumbnail: '/thumbs/lifestyle-the-book.jpg',
   },
   {
-    // NOTE: the Drive file linked from Notion for this project still returns
-    // 404 ("does not exist") as of 2026-12-20. Ask Lynx for a working link,
-    // then restore kind:'video' + videoUrl below (thumbnail already ready).
+    // NOTE: the Notion link for this file ends in a capital "S" and 404s;
+    // the working Drive ID ends in a lowercase "s" (corrected 2026-12-20).
     id: 'merge-shots-the-moon',
     title: 'Merge Shots — The Moon',
     description:
       'Editing of random clips from my gallery of outdoor videos, making a fast-paced emotion with typography.',
     categories: ['lifestyle-vlogs'],
-    kind: 'placeholder',
-    videoUrl: null,
+    kind: 'video',
+    videoUrl:
+      'https://drive.google.com/file/d/1rIzX3wbU2q2nB_UUPboKFNIWohKZZ-Xs/view?usp=drivesdk',
     thumbnail: '/thumbs/merge-shots-the-moon.jpg',
   },
   {
