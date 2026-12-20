@@ -106,22 +106,32 @@ export default function Hero() {
               <div className="relative flex h-full flex-col items-center justify-center gap-4 bg-gradient-to-br from-accent-soft via-surface to-accent-soft px-6 text-center">
                 <span aria-hidden="true" className="absolute -right-14 -top-16 h-56 w-56 rounded-full border-[18px]" style={{ borderColor: 'rgba(23,71,232,0.14)' }} />
                 <span aria-hidden="true" className="absolute -bottom-20 -left-10 h-56 w-56 rounded-full border-[18px]" style={{ borderColor: 'rgba(23,71,232,0.10)' }} />
-                <span className="relative flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
+                <span className="relative z-10 flex items-center gap-2 rounded-full bg-black/40 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white">
                   <span className="rec-dot inline-block h-3 w-3 rounded-full bg-red-600" aria-hidden="true" />
                   REC
                 </span>
                 {embed ? (
-                  <button
-                    type="button"
-                    onClick={() => setPlaying(true)}
-                    className="flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-ink shadow-lg shadow-accent/40 transition hover:opacity-90"
-                  >
-                    <PlayIcon /> Play showreel
-                  </button>
+                  <>
+                    {site.showreelPoster && (
+                      <img
+                        src={site.showreelPoster}
+                        alt={`${site.name} showreel still — Praise Sunday dancers`}
+                        className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
+                      />
+                    )}
+                    <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20" />
+                    <button
+                      type="button"
+                      onClick={() => setPlaying(true)}
+                      className="relative z-10 flex min-h-11 items-center gap-2 rounded-full bg-accent px-6 font-semibold text-accent-ink shadow-lg shadow-accent/40 transition hover:opacity-90"
+                    >
+                      <PlayIcon /> Play showreel
+                    </button>
+                  </>
                 ) : (
                   <p className="relative font-display text-2xl font-bold sm:text-3xl">{site.showreelLabel}</p>
                 )}
-                <p className="relative text-sm text-muted">{site.location}</p>
+                <p className={`relative z-10 text-sm ${embed ? 'text-white/90' : 'text-muted'}`}>{site.location}</p>
               </div>
             )}
           </div>

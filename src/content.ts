@@ -41,6 +41,8 @@ export interface Project {
   videoUrl?: string | null;
   /** External link for photo-folder projects (opened in a new tab). */
   externalUrl?: string | null;
+  /** Local extracted-frame thumbnail in /public/thumbs (no external hosts). */
+  thumbnail?: string | null;
   featured?: boolean;
 }
 
@@ -72,7 +74,9 @@ export const site = {
   trustBand:
     'Trusted by Chayah Hope Foundation. Three major video projects delivered in one month.',
   /** Set to a YouTube/Vimeo/Drive URL to show the hero showreel. */
-  showreelUrl: null as string | null,
+  showreelUrl:
+    'https://drive.google.com/file/d/10hJaRhg9rUGEodqU5nm1EvoQPzCxbfzi/view?usp=drivesdk' as string | null,
+  showreelPoster: '/thumbs/praise-sunday-recap.jpg',
   showreelLabel: 'Showreel coming soon',
 };
 
@@ -111,6 +115,7 @@ export const projects: Project[] = [
     kind: 'video',
     videoUrl:
       'https://drive.google.com/file/d/10hJaRhg9rUGEodqU5nm1EvoQPzCxbfzi/view?usp=drivesdk',
+    thumbnail: '/thumbs/praise-sunday-recap.jpg',
   },
   {
     id: 'cultural-day',
@@ -121,6 +126,7 @@ export const projects: Project[] = [
     kind: 'video',
     videoUrl:
       'https://drive.google.com/file/d/1AMPpEPlJGzCBECUKMFyhj9DxIdQ1RvQ6/view?usp=drivesdk',
+    thumbnail: '/thumbs/cultural-day.jpg',
   },
   {
     id: 'phone-store-promo',
@@ -131,6 +137,7 @@ export const projects: Project[] = [
     kind: 'video',
     videoUrl:
       'https://drive.google.com/file/d/1OmNNSF92Gs0f9NfhxJ7cpgeWEnrS4Tx8/view?usp=drivesdk',
+    thumbnail: '/thumbs/phone-store-promo.jpg',
   },
   {
     id: 'barbers-day',
@@ -141,6 +148,7 @@ export const projects: Project[] = [
     kind: 'video',
     videoUrl:
       'https://drive.google.com/file/d/1jFKpRDH0mjbWQm0BoMWJn9zv1PqaJmhL/view?usp=drivesdk',
+    thumbnail: '/thumbs/barbers-day.jpg',
   },
   {
     id: 'lifestyle-the-book',
@@ -151,16 +159,18 @@ export const projects: Project[] = [
     kind: 'video',
     videoUrl:
       'https://drive.google.com/file/d/1zeBRgdXDSmp9rTpDLTBfihnEOMqPpdEE/view?usp=drivesdk',
+    thumbnail: '/thumbs/lifestyle-the-book.jpg',
   },
   {
+    // NOTE: the Drive file for this project currently returns 404 ("does not
+    // exist"). Re-share it and restore kind:'video' + its URL here.
     id: 'merge-shots-the-moon',
     title: 'Merge Shots — The Moon',
     description:
       'Editing of random clips from my gallery of outdoor videos, making a fast-paced emotion with typography.',
     categories: ['lifestyle-vlogs'],
-    kind: 'video',
-    videoUrl:
-      'https://drive.google.com/file/d/1rIzX3wbU2q2nB_UUPboKFNIWohKZZ-XS/view?usp=drivesdk',
+    kind: 'placeholder',
+    videoUrl: null,
   },
   {
     id: 'talking-head-cage',
@@ -171,6 +181,7 @@ export const projects: Project[] = [
     kind: 'video',
     videoUrl:
       'https://drive.google.com/file/d/1zqwoZDw8yk9roWILsWkRj5U6ds7RAMfc/view?usp=drivesdk',
+    thumbnail: '/thumbs/talking-head-cage.jpg',
   },
   {
     id: 'birthday-shoots',

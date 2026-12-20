@@ -8,66 +8,129 @@ import Reveal from './Reveal';
 
 type Filter = 'all' | CategoryId;
 
-/**
- * Graphic cover — a per-category gradient with viewfinder marks and a giant
- * index numeral. No thumbnails and no external images; a real corner can be
- * swapped in later via content.ts if ever wanted.
- */
-function GraphicCover({ project, index }: { project: Project; index: number }) {
-  const [from, to] = projectGradient(project);
-  const placeholder = project.kind === 'placeholder';
-  return (
-    <div
-      className="group/cover relative flex aspect-video w-full items-center justify-center overflow-hidden text-white"
-      style={{
-        background: `linear-gradient(135deg, ${from}, ${to})`,
-        filter: placeholder ? 'saturate(0.45)' : undefined,
-      }}
-    >
-      {/* Decorative rings + sheen sweep on hover. */}
-      <span aria-hidden="true" className="absolute -right-10 -top-14 h-44 w-44 rounded-full border-[14px] border-white/15 transition-transform duration-500 group-hover/cover:scale-125" />
-      <span aria-hidden="true" className="absolute -bottom-16 -left-8 h-44 w-44 rounded-full border-[14px] border-white/10 transition-transform duration-500 group-hover/cover:scale-125" />
-      <span aria-hidden="true" className="absolute inset-y-0 -left-2/3 w-1/2 -skew-x-12 bg-white/20 blur-md transition-transform duration-700 group-hover/cover:translate-x-[320%]" />
-
-      <span aria-hidden="true" className="absolute left-3 top-3 h-5 w-5 border-l-[3px] border-t-[3px] border-white/80" />
-      <span aria-hidden="true" className="absolute right-3 top-3 h-5 w-5 border-r-[3px] border-t-[3px] border-white/80" />
-      <span aria-hidden="true" className="absolute bottom-3 left-3 h-5 w-5 border-b-[3px] border-l-[3px] border-white/80" />
-      <span aria-hidden="true" className="absolute bottom-3 right-3 h-5 w-5 border-b-[3px] border-r-[3px] border-white/80" />
-
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-5 right-3 select-none font-display text-8xl font-extrabold leading-none text-white/25"
-      >
-        {String(index + 1).padStart(2, '0')}
-      </span>
-
-      {project.kind === 'video' && (
-        <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-white text-[#1747e8] shadow-xl transition-transform duration-300 group-hover/cover:scale-110">
-          <PlayIcon className="h-7 w-7" />
-        </span>
-      )}
-      {project.kind === 'photo-folder' && (
-        <span className="relative rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#1747e8] shadow-xl">View photos</span>
-      )}
-      {placeholder && (
-        <span className="relative flex items-center gap-2 rounded-full bg-black/30 px-4 py-2 text-sm font-semibold text-white">
-          <span className="rec-dot inline-block h-2.5 w-2.5 rounded-full bg-red-500" aria-hidden="true" />
-          Coming soon
-        </span>
-      )}
-      {project.featured && (
-        <span className="absolute left-1/2 top-3 -translate-x-1/2 rounded-full bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-[#1747e8]">
-          Featured
-        </span>
-      )}
-    </div>
-  );
-}
-
 function categoryLabels(project: Project): string {
   return project.categories
     .map((id) => categories.find((c) => c.id === id)?.label ?? id)
     .join(' · ');
+}
+
+/**
+ * Portrait project card. Videos show a real frame extracted from the clip
+ * (/public/thumbs, via content.ts `thumbnail`); projects without one fall
+ * back to a per-category gradient cover. Title sits over a bottom scrim.
+ */
+function ProjectCard({
+  project,
+  index,
+  onOpen,
+}: {
+  project: Project;
+  index: number;
+  onOpen: () => void;
+}) {
+  const [from, to] = projectGradient(project);
+  const isExternal = project.kind === 'photo-folder' && !!project.externalUrl;
+
+  const inner = (
+    <>
+      {project.thumbnail ? (
+        <img
+          src={project.thumbnail}
+          alt={`${project.title} — video still`}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 transition-transform duration-500 group-hover:scale-105"
+          style={{
+            background: `linear-gradient(150deg, ${from}, ${to})`,
+            filter: project.kind === 'placeholder' ? 'saturate(0.5)' : undefined,
+          }}
+        />
+      )}
+
+      {/* Bottom scrim for legible white text over imagery. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+      />
+
+      <span className="absolute left-3 top-3 rounded-full bg-black/40 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-white backdrop-blur-sm">
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      {project.featured && (
+        <span className="absolute right-3 top-3 rounded-full bg-white px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-[#1747e8]">
+          Featured
+        </span>
+      )}
+
+      {/* Centre affordance (raised on pill cards so it clears the bottom text). */}
+      <span
+        className={`absolute inset-0 flex justify-center ${
+          project.kind === 'video' ? 'items-center pb-[14%]' : 'items-start pt-[16%]'
+        }`}
+      >
+        {project.kind === 'video' && (
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#1747e8] shadow-xl transition-transform duration-300 group-hover:scale-110">
+            <PlayIcon className="h-6 w-6" />
+          </span>
+        )}
+        {project.kind === 'photo-folder' && (
+          <span className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#1747e8] shadow-xl">
+            View photos ↗
+          </span>
+        )}
+        {project.kind === 'placeholder' && (
+          <span className="flex items-center gap-2 rounded-full bg-black/40 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm">
+            <span className="rec-dot inline-block h-2.5 w-2.5 rounded-full bg-red-500" aria-hidden="true" />
+            Coming soon
+          </span>
+        )}
+      </span>
+
+      <span className="absolute inset-x-0 bottom-0 block p-4">
+        <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-sky-300 sm:text-[11px]">
+          {categoryLabels(project)}
+        </span>
+        <span className="mt-1 block font-display text-base font-bold leading-tight text-white sm:text-lg">
+          {project.title}
+        </span>
+        <span className="mt-1 hidden line-clamp-2 text-[13px] leading-snug text-white/75 sm:block">
+          {project.description}
+        </span>
+      </span>
+    </>
+  );
+
+  const className =
+    'group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface text-left shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-accent/25';
+
+  return (
+    <article>
+      {isExternal ? (
+        <a
+          href={project.externalUrl ?? undefined}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.title} — open the photo folder on Google Drive`}
+          className={className}
+        >
+          {inner}
+        </a>
+      ) : (
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`Watch ${project.title}`}
+          className={className}
+        >
+          {inner}
+        </button>
+      )}
+    </article>
+  );
 }
 
 /** Filterable work grid; tapping a card opens the lightbox (photo folders link out). */
@@ -102,7 +165,7 @@ export default function WorkGrid() {
         className={`flex min-h-11 shrink-0 items-center rounded-full border px-4 text-sm font-medium ${
           active
             ? 'border-accent bg-accent text-accent-ink'
-            : 'border-line bg-surface text-ink hover:bg-accent-soft'
+            : 'border-line bg-surface/85 text-ink backdrop-blur hover:bg-accent-soft'
         }`}
       >
         {label}
@@ -128,40 +191,14 @@ export default function WorkGrid() {
         {categories.map((c) => filterButton(c.id, c.label))}
       </div>
 
-      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
         {filtered.map((project, i) => (
           <Reveal key={project.id}>
-            <article className="group h-full overflow-hidden rounded-2xl border border-line bg-surface shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-accent/20">
-              {project.kind === 'photo-folder' && project.externalUrl ? (
-                <a
-                  href={project.externalUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${project.title} — open the photo folder on Google Drive`}
-                  className="block"
-                >
-                  <GraphicCover project={project} index={i} />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  className="block w-full text-left"
-                  aria-label={`Watch ${project.title}`}
-                  onClick={() => setLightboxIndex(openable.findIndex((p) => p.id === project.id))}
-                >
-                  <GraphicCover project={project} index={i} />
-                </button>
-              )}
-              <div className="p-4">
-                <h3 className="font-display text-lg font-semibold leading-snug">{project.title}</h3>
-                <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-muted">
-                  {project.description}
-                </p>
-                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent-text">
-                  {categoryLabels(project)}
-                </p>
-              </div>
-            </article>
+            <ProjectCard
+              project={project}
+              index={i}
+              onOpen={() => setLightboxIndex(openable.findIndex((p) => p.id === project.id))}
+            />
           </Reveal>
         ))}
       </div>
