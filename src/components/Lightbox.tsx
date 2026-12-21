@@ -109,7 +109,7 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
       </button>
 
       <div
-        className={`relative w-full ${project.aspect === '9 / 16' ? 'max-w-sm' : 'max-w-4xl'}`}
+        className="relative w-full max-w-4xl"
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -129,9 +129,7 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
         {embed ? (
           <iframe
             key={project.id}
-            className={`relative w-full rounded-lg bg-black ${
-              project.aspect === '9 / 16' ? 'aspect-[9/16] max-h-[78vh]' : 'aspect-video'
-            }`}
+className="relative aspect-video w-full rounded-lg bg-black"
             src={embed}
             title={project.title}
             allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
@@ -139,11 +137,7 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
             loading="lazy"
           />
         ) : (
-          <div
-            className={`relative flex w-full flex-col items-center justify-center gap-3 rounded-lg bg-surface px-6 text-center ${
-              project.aspect === '9 / 16' ? 'aspect-[9/16] max-h-[78vh]' : 'aspect-video'
-            }`}
-          >
+          <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-lg bg-surface px-6 text-center">
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
               <span className="rec-dot inline-block h-3 w-3 rounded-full bg-red-600" aria-hidden="true" />
               REC
@@ -155,6 +149,7 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
         <div className="mt-4 text-center text-white">
           <h3 className="font-display text-xl font-semibold">{project.title}</h3>
           <p className="mt-1 text-sm text-white/80">{project.description}</p>
+          {embed && <p className="mt-1 text-xs text-white/60">Tap the player to play</p>}
           <p className="mt-2 text-xs text-white/60" aria-live="polite">
             {index + 1} / {projects.length}
           </p>

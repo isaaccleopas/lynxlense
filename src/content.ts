@@ -43,7 +43,7 @@ export interface Project {
   externalUrl?: string | null;
   /** Local extracted-frame thumbnail in /public/thumbs (no external hosts). */
   thumbnail?: string | null;
-  /** True source aspect ratio ("9 / 16" portrait, "16 / 9" landscape) so cards never crop the frame. */
+  /** Source aspect ratio ("9 / 16" portrait, "16 / 9" landscape) of the clip, for reference. */
   aspect?: string;
   featured?: boolean;
 }
