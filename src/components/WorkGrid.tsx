@@ -37,8 +37,6 @@ function ProjectCard({
         <img
           src={project.thumbnail}
           alt={`${project.title} — video still`}
-          // The wedding still's rings sit low in the portrait frame; bias the crop down.
-          style={project.id === 'wedding-film' ? { objectPosition: '50% 85%' } : undefined}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
@@ -70,12 +68,16 @@ function ProjectCard({
 
       {/* Centre affordance (raised on pill cards so it clears the bottom text). */}
       <span
-        className={`absolute inset-0 flex justify-center ${
-          project.kind === 'video' ? 'items-center pb-[14%]' : 'items-start pt-[16%]'
+        className={`absolute inset-0 flex ${
+          project.kind === 'video'
+            ? project.aspect === '16 / 9'
+              ? 'items-center justify-end pr-4'
+              : 'items-center justify-center pb-[14%]'
+            : 'items-start justify-center pt-[16%]'
         }`}
       >
         {project.kind === 'video' && (
-          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#1747e8] shadow-xl transition-transform duration-300 group-hover:scale-110">
+          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#1747e8] shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12">
             <PlayIcon className="h-6 w-6" />
           </span>
         )}
@@ -93,7 +95,11 @@ function ProjectCard({
       </span>
 
       <span className="absolute inset-x-0 bottom-0 block p-4">
-        <span className="block truncate text-[10px] font-bold uppercase tracking-widest text-sky-300 sm:text-[11px]">
+        <span
+          className={`block truncate text-[10px] font-bold uppercase tracking-widest text-sky-300 sm:text-[11px] ${
+            project.aspect === '16 / 9' ? 'max-sm:hidden' : ''
+          }`}
+        >
           {categoryLabels(project)}
         </span>
         <span className="mt-1 block font-display text-base font-bold leading-tight text-white sm:text-lg">
@@ -107,7 +113,9 @@ function ProjectCard({
   );
 
   const className =
-    'group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl bg-surface text-left shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-accent/25';
+    'group relative block w-full overflow-hidden rounded-2xl bg-surface text-left shadow-sm transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-accent/25';
+  // True source aspect — the frame is shown in full, never cropped.
+  const cardStyle = { aspectRatio: project.aspect ?? '4 / 5' };
 
   return (
     <article>
@@ -118,6 +126,7 @@ function ProjectCard({
           rel="noreferrer"
           aria-label={`${project.title} — open the photo folder on Google Drive`}
           className={className}
+          style={cardStyle}
         >
           {inner}
         </a>
@@ -127,6 +136,7 @@ function ProjectCard({
           onClick={onOpen}
           aria-label={`Watch ${project.title}`}
           className={className}
+          style={cardStyle}
         >
           {inner}
         </button>
@@ -193,9 +203,9 @@ export default function WorkGrid() {
         {categories.map((c) => filterButton(c.id, c.label))}
       </div>
 
-      <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+      <div className="mt-6 columns-2 gap-4 sm:gap-5 md:columns-3 xl:columns-4">
         {filtered.map((project, i) => (
-          <Reveal key={project.id}>
+          <Reveal key={project.id} className="mb-4 break-inside-avoid sm:mb-5">
             <ProjectCard
               project={project}
               index={i}

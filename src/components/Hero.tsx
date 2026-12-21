@@ -113,11 +113,20 @@ export default function Hero() {
                 {embed ? (
                   <>
                     {site.showreelPoster && (
-                      <img
-                        src={site.showreelPoster}
-                        alt={`${site.name} showreel still — Praise Sunday dancers`}
-                        className="absolute inset-0 h-full w-full object-cover object-[50%_18%]"
-                      />
+                      <>
+                        {/* Blurred backdrop fill + full-frame contain: nothing cropped. */}
+                        <img
+                          src={site.showreelPoster}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-70 blur-md"
+                        />
+                        <img
+                          src={site.showreelPoster}
+                          alt={`${site.name} showreel still — Praise Sunday dancers`}
+                          className="absolute inset-0 h-full w-full object-contain"
+                        />
+                      </>
                     )}
                     <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20" />
                     <button

@@ -109,7 +109,7 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
       </button>
 
       <div
-        className="relative w-full max-w-4xl"
+        className={`relative w-full ${project.aspect === '9 / 16' ? 'max-w-sm' : 'max-w-4xl'}`}
         onTouchStart={(e) => {
           touchX.current = e.touches[0].clientX;
         }}
@@ -129,7 +129,9 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
         {embed ? (
           <iframe
             key={project.id}
-            className="relative aspect-video w-full rounded-lg bg-black"
+            className={`relative w-full rounded-lg bg-black ${
+              project.aspect === '9 / 16' ? 'aspect-[9/16] max-h-[78vh]' : 'aspect-video'
+            }`}
             src={embed}
             title={project.title}
             allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
@@ -137,7 +139,11 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
             loading="lazy"
           />
         ) : (
-          <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-lg bg-surface px-6 text-center">
+          <div
+            className={`relative flex w-full flex-col items-center justify-center gap-3 rounded-lg bg-surface px-6 text-center ${
+              project.aspect === '9 / 16' ? 'aspect-[9/16] max-h-[78vh]' : 'aspect-video'
+            }`}
+          >
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
               <span className="rec-dot inline-block h-3 w-3 rounded-full bg-red-600" aria-hidden="true" />
               REC
