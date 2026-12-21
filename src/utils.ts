@@ -62,3 +62,14 @@ export function embedUrl(videoUrl: string): string | null {
 
   return null;
 }
+
+/**
+ * Direct-download URL for a Google Drive file (for a native <video> element).
+ * Returns null for non-Drive URLs. Note: Drive's embed (embedUrl) remains the
+ * fallback for devices that cannot decode the source codec (e.g. HEVC).
+ */
+export function directVideoUrl(videoUrl: string): string | null {
+  const drive = videoUrl.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  if (!drive) return null;
+  return `https://drive.usercontent.google.com/download?id=${drive[1]}&export=download&confirm=t`;
+}
