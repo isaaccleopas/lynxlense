@@ -34,22 +34,14 @@ function ProjectCard({
   const inner = (
     <>
       {project.thumbnail ? (
-        <>
-          {/* Blurred backdrop + contain foreground: the full frame shows, uncropped, in a uniform card. */}
-          <img
-            src={project.thumbnail}
-            alt=""
-            aria-hidden="true"
-            loading="lazy"
-            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-75 blur-md"
-          />
-          <img
-            src={project.thumbnail}
-            alt={`${project.title} — video still`}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-          />
-        </>
+        <img
+          src={project.thumbnail}
+          alt={`${project.title} — video still`}
+          // The wedding still's rings sit low in the portrait frame; bias the crop down.
+          style={project.id === 'wedding-film' ? { objectPosition: '50% 85%' } : undefined}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
       ) : (
         <span
           aria-hidden="true"
@@ -77,9 +69,13 @@ function ProjectCard({
       )}
 
       {/* Centre affordance (raised on pill cards so it clears the bottom text). */}
-      <span className="absolute inset-0 flex items-center justify-center pb-[14%]">
+      <span
+        className={`absolute inset-0 flex justify-center ${
+          project.kind === 'video' ? 'items-center pb-[14%]' : 'items-start pt-[16%]'
+        }`}
+      >
         {project.kind === 'video' && (
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#1747e8] shadow-xl transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12">
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#1747e8] shadow-xl transition-transform duration-300 group-hover:scale-110">
             <PlayIcon className="h-6 w-6" />
           </span>
         )}

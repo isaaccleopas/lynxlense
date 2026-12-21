@@ -1,52 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { Project } from '../content';
-import { directVideoUrl, embedUrl, projectGradient } from '../utils';
+import { embedUrl, projectGradient } from '../utils';
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from './icons';
-
-/**
- * Video player for one project. Primary: native <video> fed by the Drive
- * file directly — object-contain means the whole frame always shows, never
- * cropped, landscape or portrait, with native controls. If the device can't
- * decode the source codec (e.g. HEVC on some desktops), falls back to the
- * Google Drive embed player. Keyed by project id by the parent so state
- * resets on navigation.
- */
-function Player({ project, embed }: { project: Project; embed: string }) {
-  const [useEmbed, setUseEmbed] = useState(false);
-  const direct = project.videoUrl ? directVideoUrl(project.videoUrl) : null;
-  const isPortrait = project.aspect === '9 / 16';
-
-  if (useEmbed || !direct) {
-    return (
-      <iframe
-        className="relative aspect-video w-full rounded-lg bg-black"
-        src={embed}
-        title={project.title}
-        allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
-        allowFullScreen
-        loading="lazy"
-      />
-    );
-  }
-
-  return (
-    <div
-      className={`relative w-full overflow-hidden rounded-lg bg-black ${
-        isPortrait ? 'mx-auto aspect-[9/16] max-h-[78vh] max-w-[405px]' : 'aspect-video'
-      }`}
-    >
-      <video
-        className="absolute inset-0 h-full w-full object-contain"
-        src={direct}
-        poster={project.thumbnail ?? undefined}
-        controls
-        playsInline
-        preload="metadata"
-        onError={() => setUseEmbed(true)}
-      />
-    </div>
-  );
-}
 
 interface LightboxProps {
   /** Openable projects (photo folders are excluded — they link out instead). */
@@ -66,7 +21,6 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
   const touchX = useRef<number | null>(null);
   const project = projects[index];
   const embed = project?.videoUrl ? embedUrl(project.videoUrl) : null;
-  const isPortrait = project?.aspect === '9 / 16';
   const [glowFrom, glowTo] = project ? projectGradient(project) : ['#1747e8', '#38bdf8'];
 
   const go = (dir: 1 | -1) =>
@@ -173,13 +127,17 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
           style={{ background: `linear-gradient(135deg, ${glowFrom}, ${glowTo})` }}
         />
         {embed ? (
-          <Player key={project.id} project={project} embed={embed} />
+          <iframe
+            key={project.id}
+            className="relative aspect-video w-full rounded-lg bg-black"
+            src={embed}
+            title={project.title}
+            allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
         ) : (
-          <div
-            className={`relative flex w-full flex-col items-center justify-center gap-3 rounded-lg bg-surface px-6 text-center ${
-              isPortrait ? 'mx-auto aspect-[9/16] max-h-[76vh] max-w-sm' : 'aspect-video'
-            }`}
-          >
+          <div className="relative flex aspect-video w-full flex-col items-center justify-center gap-3 rounded-lg bg-surface px-6 text-center">
             <span className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
               <span className="rec-dot inline-block h-3 w-3 rounded-full bg-red-600" aria-hidden="true" />
               REC
@@ -191,7 +149,6 @@ export default function Lightbox({ projects, index, onClose, onNavigate }: Light
         <div className="mt-4 text-center text-white">
           <h3 className="font-display text-xl font-semibold">{project.title}</h3>
           <p className="mt-1 text-sm text-white/80">{project.description}</p>
-          {embed && <p className="mt-1 text-xs text-white/60">Tap the player to play</p>}
           <p className="mt-2 text-xs text-white/60" aria-live="polite">
             {index + 1} / {projects.length}
           </p>

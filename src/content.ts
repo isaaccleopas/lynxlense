@@ -43,8 +43,6 @@ export interface Project {
   externalUrl?: string | null;
   /** Local extracted-frame thumbnail in /public/thumbs (no external hosts). */
   thumbnail?: string | null;
-  /** Source aspect ratio ("9 / 16" portrait, "16 / 9" landscape) of the clip, for reference. */
-  aspect?: string;
   featured?: boolean;
 }
 
@@ -116,7 +114,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1Xr4XkNAANeqhUVS0Z7Owa7iRJqakYqHk/view?usp=drivesdk',
     thumbnail: '/thumbs/chayah-hope-foundation.jpg',
-    aspect: '16 / 9',
     featured: true,
   },
   {
@@ -129,7 +126,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1G-tsTncaAiYPkc_PY7gKIXvzEmyiDv8V/view?usp=drivesdk',
     thumbnail: '/thumbs/wedding-film.jpg',
-    aspect: '9 / 16',
   },
   {
     id: 'bridal-shower',
@@ -141,7 +137,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1IqS_nR-hNoPKdzr97qxc4fPtsuI-8kW-/view?usp=drivesdk',
     thumbnail: '/thumbs/bridal-shower.jpg',
-    aspect: '9 / 16',
   },
   {
     id: 'praise-sunday-recap',
@@ -153,7 +148,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/10hJaRhg9rUGEodqU5nm1EvoQPzCxbfzi/view?usp=drivesdk',
     thumbnail: '/thumbs/praise-sunday-recap.jpg',
-    aspect: '9 / 16',
   },
   {
     id: 'cultural-day',
@@ -165,7 +159,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1AMPpEPlJGzCBECUKMFyhj9DxIdQ1RvQ6/view?usp=drivesdk',
     thumbnail: '/thumbs/cultural-day.jpg',
-    aspect: '9 / 16',
   },
   {
     id: 'phone-store-promo',
@@ -177,7 +170,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1OmNNSF92Gs0f9NfhxJ7cpgeWEnrS4Tx8/view?usp=drivesdk',
     thumbnail: '/thumbs/phone-store-promo.jpg',
-    aspect: '9 / 16',
   },
   {
     id: 'barbers-day',
@@ -189,7 +181,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1jFKpRDH0mjbWQm0BoMWJn9zv1PqaJmhL/view?usp=drivesdk',
     thumbnail: '/thumbs/barbers-day.jpg',
-    aspect: '9 / 16',
   },
   {
     id: 'lifestyle-the-book',
@@ -201,7 +192,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1zeBRgdXDSmp9rTpDLTBfihnEOMqPpdEE/view?usp=drivesdk',
     thumbnail: '/thumbs/lifestyle-the-book.jpg',
-    aspect: '16 / 9',
   },
   {
     // NOTE: the Notion link for this file ends in a capital "S" and 404s;
@@ -215,7 +205,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1rIzX3wbU2q2nB_UUPboKFNIWohKZZ-Xs/view?usp=drivesdk',
     thumbnail: '/thumbs/merge-shots-the-moon.jpg',
-    aspect: '16 / 9',
   },
   {
     id: 'talking-head-cage',
@@ -227,7 +216,6 @@ export const projects: Project[] = [
     videoUrl:
       'https://drive.google.com/file/d/1zqwoZDw8yk9roWILsWkRj5U6ds7RAMfc/view?usp=drivesdk',
     thumbnail: '/thumbs/talking-head-cage.jpg',
-    aspect: '16 / 9',
   },
   {
     id: 'birthday-shoots',
@@ -238,7 +226,6 @@ export const projects: Project[] = [
     kind: 'photo-folder',
     externalUrl: 'https://drive.google.com/drive/folders/15UaZNZY9wiN_o_fXCgbthrbBgsKSt2AM',
     thumbnail: '/thumbs/birthday-shoots.jpg',
-    aspect: '4 / 5',
   },
 ];
 
